@@ -1,0 +1,101 @@
+# oczekiwanie|agent|narzędzie|klucz|wartość   (agent pusty = główna sesja)
+allow||Bash|command|rm notes.txt
+allow|Explore|Write|file_path|/work/proj/src/main/A.java
+allow|P|Write|file_path|/work/proj/order/src/test/groovy/a/ASpec.groovy
+allow|P|Edit|file_path|/work/proj/src/test/resources/x.json
+deny|P|Edit|file_path|/work/proj/order/src/main/java/A.java
+deny|P|Write|file_path|/work/proj/pom.xml
+deny|P|Write|file_path|/work/proj/src/test/../main/A.java
+deny|P|Write|file_path|/other/src/test/A.groovy
+deny|P|NotebookEdit|notebook_path|/work/proj/src/test/a.ipynb
+deny|R|Write|file_path|/work/proj/src/test/A.groovy
+deny|Q|Edit|file_path|/work/proj/src/main/A.java
+allow|spock-tester|Write|file_path|/work/proj/src/test/A.groovy
+allow|R|Bash|command|PLUGIN_SCRIPTS/mvn-run.sh -m order -t 'OrderSpec#*reject empty*'
+allow|R|Bash|command|PLUGIN_SCRIPTS/mvn-run.sh -c -g verify -P benchmark > /tmp/x.log 2>&1
+allow|Q|Bash|command|PLUGIN_SCRIPTS/quality-run.sh --format -m api
+allow|Q|Bash|command|PLUGIN_SCRIPTS/quality-report.sh --min-severity ERROR | head -50
+allow|P|Bash|command|PLUGIN_SCRIPTS/spec-map.sh --since origin/main && PLUGIN_SCRIPTS/pom-info.sh -m api
+allow|R|Bash|command|git status --porcelain; git -C sub diff --stat HEAD~1
+allow|R|Bash|command|grep -n ERROR /tmp/mvn-run.log | tail -20
+allow|R|Bash|command|find . -name 'jmh-result*.json' -newer x
+allow|R|Bash|command|java -jar bench/target/benchmarks.jar 'Order.*' -rf json -rff /tmp/jmh.json
+allow|R|Bash|command|sed -n 120,180p /tmp/mvn-run.log
+allow|R|Bash|command|cd /work/proj && PLUGIN_SCRIPTS/mvn-run.sh
+allow|R|Bash|command|PLUGIN_SCRIPTS/mvn-run.sh -n
+allow|R|Bash|command|mvn -v
+allow|R|Bash|command|ls -la target 2>/dev/null
+deny|P|Bash|command|PLUGIN_SCRIPTS/quality-run.sh --format
+deny|R|Bash|command|PLUGIN_SCRIPTS/mvn-run.sh -g install
+deny|P|Bash|command|PLUGIN_SCRIPTS/mvn-run.sh -t X -- exec:exec
+deny|R|Bash|command|mvn test
+deny|R|Bash|command|./mvnw test
+deny|R|Bash|command|rm notes.txt
+deny|P|Bash|command|echo x > src/main/java/A.java
+deny|P|Bash|command|cat a >> pom.xml
+deny|R|Bash|command|sed -i s/a/b/ pom.xml
+deny|R|Bash|command|find . -name '*.orig' -delete
+deny|R|Bash|command|find . -exec touch {} ;
+deny|R|Bash|command|git checkout -- src
+deny|R|Bash|command|git stash
+deny|R|Bash|command|ls $(touch x)
+deny|R|Bash|command|ls `touch x`
+deny|R|Bash|command|python3 -c 'print(1)'
+deny|R|Bash|command|xargs touch < list
+deny|P|Bash|command|java src/test/Evil.java
+deny|P|Bash|command|java -jar target/x.jar
+deny|P|Bash|command|src/test/mvn-run.sh
+deny|R|Bash|command|cp a b
+deny|R|Bash|command|ls | tee out.txt
+deny|R|Bash|command|FOO=1 bash -c 'touch x'
+deny|R|Bash|command|awk '{print > "f"}' x
+# zapis do plików i uruchamianie programów (471db20)
+deny|R|Bash|command|sort -o pom.xml /dev/null
+deny|R|Bash|command|sort -uo pom.xml x
+deny|R|Bash|command|sort --out=pom.xml x
+deny|R|Bash|command|uniq /dev/null src/main/A.java
+deny|R|Bash|command|git diff --output=pom.xml
+deny|R|Bash|command|git log -1 --output=src/main/A.java
+deny|R|Bash|command|git grep -Orm x
+deny|R|Bash|command|git -c diff.external=rm diff
+deny|R|Bash|command|GIT_EXTERNAL_DIFF=rm git diff
+deny|R|Bash|command|PATH=/tmp/evil PLUGIN_SCRIPTS/mvn-run.sh
+deny|R|Bash|command|printf -v PATH /tmp/evil; PLUGIN_SCRIPTS/mvn-run.sh
+deny|R|Bash|command|rg --pre rm x .
+deny|R|Bash|command|sort {-o,pom.xml} x
+deny|R|Bash|command|PLUGIN_SCRIPTS/quality-run.sh "--form"at
+deny|R|Bash|command|X=1; PLUGIN_SCRIPTS/quality-run.sh $X
+deny|R|Bash|command|echo "$(rm x)"
+deny|R|Bash|command|echo x > /tmp/../work/proj/pom.xml
+deny|R|Bash|command|echo x >& pom.xml
+deny|R|Bash|command|echo x &> pom.xml
+deny|R|Bash|command|echo x >| pom.xml
+deny|R|Bash|command|echo 'unterminated
+deny|R|Bash|command|PLUGIN_SCRIPTS/mvn-run.sh -g "install"
+deny|R|Bash|command|PLUGIN_SCRIPTS/mvn-run.sh -- install
+deny|R|Bash|command|PLUGIN_SCRIPTS/mvn-run.sh -- -q deploy
+deny|R|Bash|command|PLUGIN_SCRIPTS/mvn-run.sh -l pom.xml
+deny|R|Bash|command|PLUGIN_SCRIPTS/quality-run.sh --log src/main/A.java
+deny|R|Bash|command|PLUGIN_SCRIPTS/mvn-run.sh -- --log-file=pom.xml
+deny|R|Bash|command|java -jar x/target/../../evil.jar
+deny|R|Bash|command|java -jar api/target/benchmarks.jar -rff pom.xml
+allow|R|Bash|command|java -jar api/target/benchmarks.jar 'Foo.*' -rf json -rff /tmp/jmh-result.json
+allow|R|Bash|command|PLUGIN_SCRIPTS/mvn-run.sh -l /tmp/a.log -- -o -pl api -Dx=y
+allow|R|Bash|command|timeout 600 PLUGIN_SCRIPTS/mvn-run.sh -c -g verify
+allow|R|Bash|command|LC_ALL=C sort x | uniq -c
+# znaki specjalne w cudzysłowach (4b0cb2f)
+allow|R|Bash|command|rg 'List<String>' src
+allow|R|Bash|command|grep -n "->" src/main/A.java
+allow|R|Bash|command|grep -n "a|b" pom.xml
+allow|R|Bash|command|PLUGIN_SCRIPTS/mvn-run.sh -t 'FooTest#a+b' -D "x=a;b"
+allow|R|Bash|command|grep -n 'cost$(x)' A.java; echo $?
+allow|R|Bash|command|grep -n a\|b pom.xml
+allow|R|Bash|command|git diff HEAD@{1} -- src
+# limit długości: parser musi zdążyć przed limitem czasu hooka
+allow|R|Bash|command|grep OK_ARG x
+deny|R|Bash|command|grep LONG_ARG x
+# skrypty tylko pełną ścieżką z katalogu pluginu
+deny|R|Bash|command|mvn-run.sh -n
+deny|R|Bash|command|scripts/mvn-run.sh -n
+deny|R|Bash|command|/tmp/scripts/mvn-run.sh -n
+allow|R|Bash|command|"PLUGIN_SCRIPTS/mvn-run.sh" -n

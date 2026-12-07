@@ -1,0 +1,8 @@
+# IDE
+.idea/
+*.iml
+
+# z .claude/ w repozytorium jest tylko CLAUDE.md (globalne ignory często go pomijają)
+!.claude/
+.claude/*
+!.claude/CLAUDE.md

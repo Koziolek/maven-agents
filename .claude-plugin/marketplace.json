@@ -1,0 +1,15 @@
+{
+  "name": "maven-agents",
+  "description": "Maven Agents: subagents for testing and code quality in Maven projects",
+  "owner": {
+    "name": "Bartłomiej Kuczyński"
+  },
+  "plugins": [
+    {
+      "name": "maven-agents",
+      "source": "./",
+      "description": "Proactive subagents for Maven projects: tests, code quality and Spock specifications, with a guard hook that limits what the agents can edit and run.",
+      "category": "development"
+    }
+  ]
+}

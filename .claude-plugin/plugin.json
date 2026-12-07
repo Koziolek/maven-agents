@@ -1,0 +1,15 @@
+{
+  "name": "maven-agents",
+  "displayName": "Maven Agents",
+  "version": "1.0.0",
+  "description": "Proactive subagents for Maven projects: run and analyze tests (Surefire, Failsafe, JMH), check code quality (Checkstyle, PMD, SpotBugs, CodeNarc, formatters) and write Spock specifications. Script-backed, with a guard hook that limits what the agents can edit and run (a safety net, not a sandbox).",
+  "author": {
+    "name": "Bartłomiej Kuczyński"
+  },
+  "homepage": "https://github.com/Koziolek/maven-agents",
+  "repository": "https://github.com/Koziolek/maven-agents",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "supportUrl": "https://github.com/Koziolek/maven-agents/issues",
+  "keywords": ["maven", "java", "groovy", "spock", "testing", "checkstyle", "pmd", "spotbugs", "jmh", "code-quality"]
+}

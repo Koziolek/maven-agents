@@ -1,0 +1,3 @@
+# skrypty bash muszą mieć końce linii LF, także w klonie na Windows
+* text=auto eol=lf
+*.png binary
